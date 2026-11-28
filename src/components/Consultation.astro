@@ -1,0 +1,66 @@
+---
+import Button from './Button.astro';
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+import { fields } from '../data/design.js';
+import { fieldNames, projectStages, projectTypes } from '../data/consultations.js';
+
+const formFields = fields.map(([label, placeholder, role], index) => {
+  const name = fieldNames[index];
+  const options = name === 'projectType' ? projectTypes : projectStages;
+  return { label, placeholder, role, name, options };
+});
+---
+
+<section class="consultation" id="consultation" aria-labelledby="consultation-title">
+  <div class="wrap consultation__grid">
+    <div class="consultation__copy" data-reveal>
+      <Eyebrow>استشارة للمشروع</Eyebrow>
+      <h2 id="consultation-title">خلّنا نتكلّم<br />عن مشروعك</h2>
+      <p class="lead">شاركنا تفاصيل مشروعك ومرحلته. بنتواصل معك علشان نفهم احتياجك ونناقش الخطوة الجاية.</p>
+    </div>
+    <form class="consultation-form" action="/api/consultations" method="post" id="consultation-form" data-reveal>
+      <h3>بيانات المشروع</h3>
+      <div class="consultation-form__fields">
+        {formFields.map(({ label, placeholder, role, name, options }) => (
+          <div class:list={['field', { 'field--wide': name === 'location' }]}>
+            <label for={name}>{label}</label>
+            {role === 'select' ? (
+              <div class="select">
+                <select id={name} name={name} required aria-describedby={name + '-error'}>
+                  <option value="" disabled selected>{placeholder}</option>
+                  {options.map(([value, text]) => <option value={value}>{text}</option>)}
+                </select>
+                <Icon name="chevron" size={16} />
+              </div>
+            ) : (
+              <input
+                id={name}
+                name={name}
+                type={role === 'phone' ? 'tel' : 'text'}
+                inputmode={role === 'phone' ? 'tel' : undefined}
+                autocomplete={name === 'name' ? 'name' : name === 'phone' ? 'tel' : 'address-level2'}
+                maxlength={name === 'name' ? 100 : name === 'phone' ? 28 : 120}
+                placeholder={placeholder}
+                required
+                aria-describedby={name + '-error'}
+              />
+            )}
+            <p class="field-error" id={name + '-error'} hidden></p>
+          </div>
+        ))}
+      </div>
+      <p class="form-error" role="alert" id="consultation-error" hidden></p>
+      <Button type="submit">أرسل طلب الاستشارة</Button>
+      <p class="form-note">نستخدم بياناتك للتواصل معك بخصوص الطلب.</p>
+    </form>
+  </div>
+</section>
+
+<dialog class="dialog success-dialog" id="consultation-success" aria-labelledby="success-title">
+  <div class="success-dialog__icon"><Icon name="check" size={30} /></div>
+  <h2 id="success-title">تم استلام طلبك</h2>
+  <p>شكرًا لك. بنتواصل معك على الرقم الذي شاركته لمناقشة تفاصيل مشروعك.</p>
+  <form method="dialog"><Button icon={false} type="submit">إغلاق</Button></form>
+</dialog>
+<p class="visually-hidden" id="consultation-status" role="status"></p>

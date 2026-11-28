@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+
+const { href, variant = 'navy', icon = 'arrow', type = 'button' } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag class:list={['button', 'button--' + variant]} {...(href ? { href } : { type })}>
+  <slot />
+  {icon && <Icon name={icon} size={18} />}
+</Tag>

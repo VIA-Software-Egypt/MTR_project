@@ -1,0 +1,19 @@
+---
+import { icons } from '../data/design.js';
+
+const { name, size = 24, class: className } = Astro.props;
+---
+
+<svg
+  aria-hidden="true"
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  set:html={icons[name]}
+/>

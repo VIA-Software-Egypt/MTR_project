@@ -1,0 +1,235 @@
+---
+import Button from '../components/Button.astro';
+import Consultation from '../components/Consultation.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Icon from '../components/Icon.astro';
+import { cta, faqs, nav, solutions, steps, technology } from '../data/design.js';
+import '../styles/site.css';
+import '../styles/motion.css';
+
+export const prerender = true;
+
+const support = [
+  ['shield', 'الدعم بعد التسليم', 'نساعدك في التشغيل والصيانة بعد التسليم. وتتحدّد تغطية الضمان في عرض المشروع.'],
+  ['users', 'للمهندسين ومصممي الديكور', 'نتعاون من مرحلة التصميم لتنسيق المخطّطات ونقاط التحكّم وتجهيزات الموقع قبل التنفيذ.'],
+];
+
+const footerLinks = nav.filter(([, id]) => id !== 'process');
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F8F6F1" />
+    <meta name="description" content="MAR.tech تصمّم وتنفّذ أنظمة المنازل الذكية، من مراجعة مخطّطات مشروعك إلى التركيب والبرمجة والدعم بعد التسليم." />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="preload" href="/fonts/cairo.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <title>MAR.tech | حلول المنازل الذكية</title>
+    <noscript><style is:inline>
+      @media (max-width: 700px) {
+        .site-header .wrap { flex-wrap: wrap; padding-block: 12px; }
+        .site-header .nav-links { display: flex; justify-content: flex-start; flex-wrap: wrap; width: 100%; gap: 4px 18px; }
+        .site-header .nav-desktop-only { display: inline; }
+        .site-header .menu-button { display: none; }
+      }
+    </style></noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">انتقل للمحتوى</a>
+
+    <header class="site-header" id="top">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="MAR.tech، الصفحة الرئيسية">
+          <img src="/images/logo.png" width="158" height="34" alt="MAR.tech smart solutions" />
+        </a>
+        <nav class="nav-links" aria-label="التنقّل الرئيسي">
+          {nav.map(([label, id]) => (
+            <a class:list={[{ 'nav-desktop-only': id === 'process' }]} href={'#' + id}>
+              {id === 'engineering' ? <><span class="wide-copy">{label}</span><span class="tablet-copy">التصميم</span></> : label}
+            </a>
+          ))}
+        </nav>
+        <div class="header-cta"><Button href="#consultation">{cta}</Button></div>
+        <button class="menu-button" id="open-menu" type="button" aria-label="افتح القائمة" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
+          <Icon name="menu" size={22} />
+        </button>
+      </div>
+    </header>
+
+    <dialog class="dialog mobile-menu" id="mobile-menu" aria-label="قائمة التنقّل">
+      <div class="wrap">
+        <div class="mobile-menu__header">
+          <a class="brand" href="#top" aria-label="MAR.tech، الصفحة الرئيسية"><img src="/images/logo.png" width="122" height="26" alt="MAR.tech smart solutions" /></a>
+          <form method="dialog">
+            <button class="menu-button" type="submit" aria-label="أغلق القائمة"><Icon name="close" size={22} /></button>
+          </form>
+        </div>
+        <nav class="mobile-menu__links" aria-label="أقسام الموقع">
+          {nav.map(([label, id]) => <a href={'#' + id}>{label}<Icon name="arrow" size={16} /></a>)}
+        </nav>
+        <Button href="#consultation">{cta}</Button>
+      </div>
+    </dialog>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__visual">
+          <picture>
+            <source media="(max-width: 700px)" type="image/webp" srcset="/images/villa-mobile.webp" />
+            <source media="(max-width: 1079px)" type="image/webp" srcset="/images/villa-tablet.webp" />
+            <source type="image/webp" srcset="/images/villa-desktop.webp" />
+            <img src="/images/villa-fallback.jpg" width="885" height="648" alt="فيلا خليجية بإضاءة معمارية عند الغروب" fetchpriority="high" />
+          </picture>
+        </div>
+        <div class="wrap hero__grid">
+          <div class="hero__copy">
+            <Eyebrow>حلول المنازل الذكية</Eyebrow>
+            <h1 id="hero-title">
+              <span class="hero__line"><span>بيتك أذكى،</span></span>
+              <span class="hero__line hero__line--gold"><span>على طريقتك.</span></span>
+            </h1>
+            <p class="lead">نصمّم وننفّذ أنظمة ذكية تربط الإضاءة والتكييف والأمان في تجربة تحكّم تناسب بيتك.</p>
+            <div class="hero__actions">
+              <Button href="#consultation" variant="gold">{cta}</Button>
+              <a href="#solutions" class="button button--outline hero__secondary">
+                <span class="wide-copy">استكشف الحلول</span><span class="mobile-copy">تعرّف على الحلول</span>
+                <Icon name="down" size={18} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="solutions section" id="solutions" aria-labelledby="solutions-title">
+        <div class="wrap">
+          <div data-reveal>
+            <Eyebrow>الحلول والخدمات</Eyebrow>
+            <h2 id="solutions-title"><span class="wide-copy">تحكّم أذكى في كل مساحة</span><span class="mobile-copy">تحكّم أذكى في بيتك</span></h2>
+            <p class="lead">اختر الأنظمة اللي تحتاجها، واربطها في تجربة واحدة تناسب روتينك.</p>
+          </div>
+          <div class="solutions__grid">
+            {solutions.map(([name, title, body]) => (
+              <article class="solution-card" data-reveal>
+                <div class="icon-surface"><Icon name={name} size={22} /></div>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="engineering" id="engineering" aria-labelledby="engineering-title">
+        <div class="wrap engineering__grid">
+          <div class="engineering__copy" data-reveal>
+            <Eyebrow>التصميم الهندسي</Eyebrow>
+            <h2 id="engineering-title">التصميم يبدأ<wbr class="mobile-copy" /><br class="wide-copy" /> من المخطّط</h2>
+            <p class="lead">نراجع مخطّطاتك معك قبل التركيب، ونحدّد نقاط التحكّم والتمديدات والتجهيزات بناءً على احتياجات المشروع وخبرتنا في السوق الخليجي.</p>
+            <ul>
+              <li><Icon name="plan" size={20} />مراجعة المخطّطات ونقاط التحكّم</li>
+              <li><Icon name="layers" size={20} />تنسيق التجهيزات قبل التركيب</li>
+            </ul>
+          </div>
+          <figure class="engineering__photo" data-reveal="plan">
+            <picture>
+              <source media="(max-width: 700px)" type="image/webp" srcset="/images/plan-mobile.webp" />
+              <source media="(max-width: 1079px)" type="image/webp" srcset="/images/plan-tablet.webp" />
+              <source type="image/webp" srcset="/images/plan-desktop.webp" />
+              <img src="/images/plan-fallback.jpg" width="598" height="426" alt="نموذج مخطّط معماري بجانب لوحة تحكّم" loading="lazy" decoding="async" />
+            </picture>
+            <figcaption>مخطّط توضيحي</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="technology section" id="technology" aria-labelledby="technology-title">
+        <div class="wrap">
+          <div data-reveal>
+            <Eyebrow>التقنيات والعلامات التجارية</Eyebrow>
+            <h2 id="technology-title">تقنيات تناسب مشروعك</h2>
+            <p class="lead">نختار الأجهزة ومعايير الربط حسب احتياجك، مع إمكانية استخدام علامات أخرى.</p>
+          </div>
+          <div class="technology__grid">
+            {technology.map(([name, body, category]) => (
+              <article class="technology-card" data-reveal>
+                <p class="technology-card__category">{category}</p>
+                <h3><bdi>{name}</bdi></h3>
+                <p>{body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="process section" id="process" aria-labelledby="process-title">
+        <div class="wrap">
+          <div data-reveal>
+            <Eyebrow>مراحل تنفيذ المشروع</Eyebrow>
+            <h2 id="process-title">من أول استشارة للتسليم</h2>
+          </div>
+          <ol class="process__grid">
+            {steps.map(([number, title, body]) => (
+              <li class="step" data-reveal>
+                <span class="step__number" aria-hidden="true">{number}</span>
+                <div><h3>{title}</h3><p>{body}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="support" id="support" aria-label="الدعم والتعاون">
+        <div class="wrap support__grid">
+          {support.map(([icon, title, body], index) => (
+            <article class:list={['support-card', { 'support-card--dark': index === 1 }]} data-reveal>
+              <div class="icon-surface"><Icon name={icon} size={20} /></div>
+              <h2>{title}</h2>
+              <p>{body}</p>
+              {index === 1 && <a href="#consultation">تواصل بخصوص التعاون</a>}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="faq" id="faq" aria-labelledby="faq-title">
+        <div class="wrap faq__grid">
+          <header data-reveal>
+            <Eyebrow>الأسئلة الشائعة</Eyebrow>
+            <h2 id="faq-title">أسئلة قبل<br class="wide-copy" /> ما تبدأ</h2>
+          </header>
+          <div class="faq__list" data-reveal>
+            {faqs.map(([question, answer], index) => (
+              <details class="faq-item" open={index === 0}>
+                <summary>
+                  <span>{question}</span>
+                  <span class="faq-item__control"><Icon name="plus" size={16} /><Icon name="minus" size={16} /></span>
+                </summary>
+                <div class="faq-item__answer"><p>{answer}</p></div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Consultation />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="#top" aria-label="MAR.tech، العودة للأعلى">
+          <img src="/images/logo-inverse.png" width="151" height="33" alt="MAR.tech smart solutions" loading="lazy" decoding="async" />
+        </a>
+        <nav class="footer-links" aria-label="روابط تذييل الصفحة">
+          {footerLinks.map(([label, id]) => <a href={'#' + id}>{id === 'engineering' ? 'التصميم' : label}</a>)}
+        </nav>
+        <small dir="ltr">MAR.tech ©</small>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/site.js';
+      import '../scripts/reveal.js';
+    </script>
+  </body>
+</html>

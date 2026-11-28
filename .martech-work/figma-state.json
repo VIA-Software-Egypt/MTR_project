@@ -1,0 +1,121 @@
+{
+  "file": "https://www.figma.com/design/POpNafRXme99mK9KXWWh7K",
+  "session": "07100b60-4d86-4775-a477-71e6d5fbad68",
+  "pages": {
+    "landing": "0:1",
+    "system": "2:81"
+  },
+  "collections": {
+    "core": "VariableCollectionId:2:2",
+    "semantic": "VariableCollectionId:2:22",
+    "layout": "VariableCollectionId:2:42"
+  },
+  "components": {
+    "button-navy-Default-icon": "6:4",
+    "button-navy-Hover-icon": "6:8",
+    "button-navy-Focus-icon": "6:12",
+    "button-navy-Disabled-icon": "6:16",
+    "button-gold-Default-icon": "6:21",
+    "button-gold-Hover-icon": "6:25",
+    "button-gold-Focus-icon": "6:29",
+    "button-gold-Disabled-icon": "6:33",
+    "button-outline-Default-icon": "6:37",
+    "button-navy-Default-plain": "6:41",
+    "field-text-Default": "6:44",
+    "field-text-Focus": "6:48",
+    "field-text-Filled": "6:52",
+    "field-text-Error": "6:56",
+    "field-text-Disabled": "6:61",
+    "field-select-Default": "6:66",
+    "field-select-Focus": "6:72",
+    "field-select-Filled": "6:78",
+    "field-select-Error": "6:84",
+    "field-select-Disabled": "6:91",
+    "solution-Regular": "6:98",
+    "solution-Compact": "6:104",
+    "faq-Regular-Collapsed": "6:111",
+    "faq-Regular-Expanded": "6:117",
+    "faq-Compact-Collapsed": "6:124",
+    "faq-Compact-Expanded": "6:130",
+    "tech-Regular": "6:137",
+    "tech-Compact": "6:141",
+    "step-Regular": "6:146",
+    "step-Compact": "6:152"
+  },
+  "icons": {
+    "arrow": "4:5",
+    "down": "4:8",
+    "chevron": "4:11",
+    "bulb": "4:14",
+    "climate": "4:17",
+    "curtain": "4:20",
+    "camera": "4:25",
+    "entry": "4:29",
+    "sound": "4:34",
+    "plan": "4:38",
+    "layers": "4:41",
+    "home": "4:44",
+    "shield": "4:48",
+    "users": "4:52",
+    "plus": "4:55",
+    "minus": "4:58",
+    "menu": "4:61",
+    "close": "4:64",
+    "check": "4:67",
+    "phone": "4:70",
+    "network": "4:76",
+    "wireless": "4:79"
+  },
+  "assets": {
+    "logo": "3:3",
+    "logoInverse": "3:4",
+    "hero": "3:5",
+    "engineering": "3:6"
+  },
+  "layouts": [
+    "7:205",
+    "7:442",
+    "7:677"
+  ],
+  "boards": [
+    "7:22",
+    "7:903",
+    "7:1129"
+  ],
+  "flows": [
+    {
+      "device": "Desktop",
+      "id": "8:414",
+      "content": "8:415",
+      "width": 1440,
+      "height": 960,
+      "contentHeight": 4341,
+      "overflow": "VERTICAL"
+    },
+    {
+      "device": "Tablet",
+      "id": "8:522",
+      "content": "8:523",
+      "width": 834,
+      "height": 1112,
+      "contentHeight": 4597,
+      "overflow": "VERTICAL"
+    },
+    {
+      "device": "Mobile",
+      "id": "8:628",
+      "content": "8:629",
+      "width": 390,
+      "height": 844,
+      "contentHeight": 6164,
+      "overflow": "VERTICAL"
+    }
+  ],
+  "verifiedMobileHeadings": [
+    "7:702",
+    "8:649"
+  ],
+  "pending": [
+    "Mobile prototype menu links currently dismiss the menu. Wire anchor navigation when connector access resumes."
+  ]
+}
