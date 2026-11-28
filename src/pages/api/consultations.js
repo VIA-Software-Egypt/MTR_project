@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { appendFile, mkdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
+import { put } from '@vercel/blob';
 import { validateConsultation } from '../../data/consultations.js';
 
 export const prerender = false;
@@ -64,11 +65,18 @@ export async function POST({ request }) {
     return result(request, 422, { ok: false, errors }, 'تأكّد من الاسم ورقم الهاتف وبيانات المشروع قبل الإرسال.');
   }
 
-  const output = resolve(process.env.MARTECH_REQUEST_FILE || 'data/consultations.jsonl');
+  const entry = { id: randomUUID(), receivedAt: new Date().toISOString(), ...data };
   try {
-    await mkdir(dirname(output), { recursive: true, mode: 0o700 });
-    const entry = { id: randomUUID(), receivedAt: new Date().toISOString(), ...data };
-    await appendFile(output, JSON.stringify(entry) + '\n', { encoding: 'utf8', mode: 0o600, flush: true });
+    if (process.env.VERCEL === '1') {
+      await put(`consultations/${entry.id}.json`, JSON.stringify(entry), {
+        access: 'private',
+        contentType: 'application/json',
+      });
+    } else {
+      const output = resolve(process.env.MARTECH_REQUEST_FILE || 'data/consultations.jsonl');
+      await mkdir(dirname(output), { recursive: true, mode: 0o700 });
+      await appendFile(output, JSON.stringify(entry) + '\n', { encoding: 'utf8', mode: 0o600, flush: true });
+    }
   } catch (error) {
     console.error('Could not store consultation:', error.code || error.name);
     return result(request, 503, { ok: false }, 'تعذّر حفظ الطلب. جرّب مرة ثانية.');
